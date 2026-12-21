@@ -1,6 +1,6 @@
 // Service worker: makes the lessons open with no internet.
 // Every time you upload new files, change the number in CACHE (v2 -> v3 -> v4 ...).
-const CACHE = 'fme-app-v4';
+const CACHE = 'fme-app-v3';
 const CORE = ['./', './index.html', './students-config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (/youtube|youtu\.be|googlevideo/.test(url.hostname)) return;   // videos need internet
-  // Other websites are never saved. Only pictures are saved.
+  // Other websites (the PIN database, etc.) are never saved: PINs must always be live. Only pictures are saved.
   if (url.origin !== location.origin && req.destination !== 'image') return;
 
   // The page: newest copy when online, saved copy when offline
