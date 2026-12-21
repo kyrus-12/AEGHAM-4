@@ -25,6 +25,9 @@ const FME_CONFIG = {
      The student types the PIN as the Password to log in. Upload this file after pasting.
      (Only coded PINs are stored here, never the real numbers.)                          */
   PIN_HASHES: {
+    "grade_8_-_rizal__juan_dela_cruz": "8855933423318215",
+    "grade_8_-_rizal__maria_santos": "720459604067535",
+    "grade_8_-_rizal__ana_lopez": "4008351764743764"
   },
 
   /* The time zone (used for the date shown in the app). */
